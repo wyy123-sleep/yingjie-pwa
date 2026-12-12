@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="影界：发现开放授权影视，管理本地视频与观影记录。">
+  <title>影界 · 免费观影</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="影界首页"><span class="brand-mark">影</span><span>影界</span></a>
+    <nav aria-label="主导航">
+      <a href="#discover">发现</a><a href="#local">本地视频</a><a href="#saved">我的收藏</a>
+    </nav>
+    <button id="installBtn" class="install-btn" hidden>安装</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR PERSONAL CINEMA</p>
+        <h1>好内容，<span>自由看。</span></h1>
+        <p>探索开放授权影视，也可以播放你自己的本地视频。</p>
+        <a class="primary-btn" href="#discover">开始探索 <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-ring"></div><div class="art-play">▶</div><div class="art-caption">OPEN<br>LIBRARY</div></div>
+    </section>
+
+    <section id="discover" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OPEN COLLECTION</p><h2>开放影视档案</h2></div><span class="muted">来源：Internet Archive</span></div>
+      <form id="searchForm" class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索电影、纪录片、动画…" aria-label="搜索影视"><button>搜索</button></form>
+      <div class="chips" id="chips">
+        <button class="chip active" data-query="mediatype:movies">精选</button>
+        <button class="chip" data-query="mediatype:movies AND subject:documentary">纪录片</button>
+        <button class="chip" data-query="mediatype:movies AND subject:animation">动画</button>
+        <button class="chip" data-query="mediatype:movies AND subject:short films">短片</button>
+      </div>
+      <p class="notice">提示：档案条目的授权条件各不相同。打开来源页面后，请先核对 Rights / License 信息，再决定是否播放或使用。</p>
+      <div id="results" class="catalog"><div class="loading">正在载入开放档案…</div></div>
+      <div class="source-note">内容由 Internet Archive 提供。本应用不托管影视文件，也不保证每个条目均可在所有地区播放。</div>
+    </section>
+
+    <section id="local" class="section local-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR FILES</p><h2>播放本地视频</h2></div></div>
+      <label class="upload-card"><span class="upload-icon">＋</span><strong>选择设备中的视频</strong><span>支持浏览器可解码的 MP4、MOV 等格式</span><input id="fileInput" type="file" accept="video/*" multiple hidden></label>
+      <div id="localList" class="local-list"></div>
+    </section>
+
+    <section id="saved" class="section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR LIST</p><h2>我的收藏</h2></div></div>
+      <div id="savedList" class="empty">收藏的内容会显示在这里。</div>
+    </section>
+  </main>
+  <footer><span class="brand small"><span class="brand-mark">影</span>影界</span><span>仅整理开放档案与个人本地媒体 · 尊重版权</span></footer>
+  <div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="视频播放器"><button id="closePlayer" class="close">×</button><video id="video" controls playsinline></video><p id="playerTitle"></p></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

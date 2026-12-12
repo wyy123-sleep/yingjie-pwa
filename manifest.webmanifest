@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "影界 · 免费观影",
+  "short_name": "影界",
+  "description": "发现开放授权影视，管理本地视频与观影记录。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
